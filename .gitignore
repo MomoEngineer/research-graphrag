@@ -16,6 +16,7 @@ dist/
 
 # Secrets & lokale Konfiguration
 .env
+.mcp.json
 
 # Korpus (nicht versioniert – siehe README.md, "Geplante Projektstruktur")
 papers/*

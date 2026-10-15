@@ -23,3 +23,23 @@
 # Recherche liegen bereits als PDF in new_papers/ (scripts.router_template_recherche).
 10.1109/MCOM.2010.5560601   # Schönwälder/Björklund/Shafer: NETCONF/YANG-Konfigurationsmanagement (IEEE ComMag 2010)
 10.1007/978-3-030-78459-1_8   # Zero-Touch-Provisioning-Fallstudie mit Konfigurationstemplates (Springer 2021)
+
+# Recherche zur Korpus-Aktualisierung am 2026-10-15, Suchfenster ab 2026-09-10.
+# Auswahl aus GraphRAG, Evidenz/Provenienz, MCP und den benachbarten Korpus-Themen.
+# DOI und Titel gegen Crossref geprüft; keine titelgleichen offenen arXiv-Alternativen gefunden.
+# "HTTP 403" bezeichnet einen Zugriffsfehler, NICHT automatisch eine Bezahlschranke.
+# Details, Abstracts, Suchantworten und Downloadversuche:
+# ../data/online_probe/recherche-2026-10-15/bericht.md
+
+10.1145/3837092   # AGRL: An Agentic GraphRAG Framework with Reinforcement Learning for Database Configuration Debugging; ACM-Abruf HTTP 403.
+10.1117/12.3116376   # Algorithm-in-the-loop GraphRAG: deterministic constraint verification for operational decision support; OpenAlex closed. Vorab registriert: Crossref-Publikationsdatum 2026-10-30, nicht als bereits erschienen zählen.
+10.1016/j.datak.2026.102656   # DEEPGRAG: Augmenting LLMs with knowledge graphs via GraphRAG and Chain-of-Thought for domain-specific QA; OpenAlex closed; Crossref-Heftdatum 2027-01, OpenAlex-Datum 2026-10-06 entspricht DOI-Registrierung. Bereits erschienen nicht gesichert.
+10.1007/978-3-032-38410-2_16   # S^2-RAG: Decoupled Semantic and Structural Indexing for Long-Document Retrieval-Augmented Generation; OpenAlex closed, kein offener Volltext gefunden.
+10.1007/978-3-032-38410-2_9   # MHGraphRAG: Multimodal Hypergraph-Based Retrieval-Augmented Generation via Community Detection; OpenAlex closed, kein offener Volltext gefunden.
+10.1007/978-3-032-39783-6_9   # Proof-Carrying Retrieval-Augmented Generation: Machine-Checkable Evidence Graphs for Faithful LLM Answers; OpenAlex closed, kein offener Volltext gefunden.
+10.1038/s41598-026-67853-8   # VG-RAG: verification-gated retrieval-augmented generation; angebotener reference.pdf-Titel nicht passend, regulärer PDF-Abruf durch Cookie-Weiterleitung blockiert (kein Nachweis einer Bezahlschranke).
+10.1145/3832783.3834535   # Continuum: Automated Construction and Retrieval of Software Decision Knowledge Graphs from Developer-AI Conversations; ACM-PDF HTTP 403 trotz OpenAlex-OA-Kennzeichnung.
+10.1145/3832783.3834526   # InfraAPR: An Agent-Based Repair Framework for Cloud Infrastructure-as-Code Programs; ACM-PDF HTTP 403 trotz OpenAlex-OA-Kennzeichnung.
+10.1145/3832783.3834509   # From Security Findings to Verified Fixes: Automated Repair of Infrastructure-as-Code Misconfigurations; ACM-PDF HTTP 403 trotz OpenAlex-OA-Kennzeichnung.
+10.1145/3847119   # Understanding Bugs in Model Context Protocol Development Frameworks: An Empirical Study; ACM-PDF HTTP 403, keine offene Alternativfassung gefunden.
+10.1007/978-3-032-31998-2_13   # The Model Context Protocol Security Landscape: A Systematic Analysis of Inherent Vulnerabilities and Defensive Inadequacies; OpenAlex closed, kein offener Volltext gefunden.
