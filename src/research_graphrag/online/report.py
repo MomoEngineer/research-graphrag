@@ -254,10 +254,10 @@ def append_section(target: Path, lines: Sequence[str], header: Sequence[str]) ->
 
     Existiert die Datei noch nicht, wird sie mit der Kopfzeile angelegt. Bestehender Inhalt wird
     **binär** übernommen, damit vorhandene Zeilenenden unverändert bleiben; geschrieben wird
-    atomar über :func:`research_graphrag.atomic_write.atomic_write_bytes` (Temporärdatei +
-    ``os.replace`` mit Windows-Retry), damit ein Abbruch nichts Halbfertiges hinterlässt (Muster
-    aus docs/adr/0010-drop-in-workflow-and-qa-phase6.md) und zwei nahezu gleichzeitige
-    Schreibversuche nicht abstürzen (ADR 0039, Nachtrag).
+    atomar über :func:`research_graphrag.atomic_write.atomic_write_bytes` (legt den Elternordner
+    bei Bedarf mit Retry an, Temporärdatei + ``os.replace`` mit Windows-Retry), damit ein Abbruch
+    nichts Halbfertiges hinterlässt (Muster aus docs/adr/0010-drop-in-workflow-and-qa-phase6.md)
+    und zwei nahezu gleichzeitige Schreibversuche nicht abstürzen (ADR 0039, Nachträge).
 
     Args:
         target: Zieldatei des Berichts.
@@ -267,7 +267,6 @@ def append_section(target: Path, lines: Sequence[str], header: Sequence[str]) ->
     Returns:
         Den Pfad der geschriebenen Datei.
     """
-    target.parent.mkdir(parents=True, exist_ok=True)
     existing = target.read_bytes() if target.is_file() else b""
     newline = b"\r\n" if b"\r\n" in existing else os.linesep.encode()
     if not existing:
@@ -339,6 +338,17 @@ def render_resolutions(timestamp: str, resolutions: Sequence[Resolution]) -> lis
             note = escape_markdown(item.note, limit=300)
             lines.append(f"- `{item.target.paper_id}` {title} — {note}")
         lines.append("")
+    rejected = [(item, entry) for item in resolutions for entry in item.rejected]
+    if rejected:
+        # Phase 17 / A1: Ein verworfener Treffer wird nie still verworfen, sondern mit Grund
+        # protokolliert – der Vermerk selbst steht in metadata/paper_metadata.json (ADR 0042).
+        lines += ["### Verworfen (Ablehnungsvermerk gesetzt)", ""]
+        for item, entry in rejected:
+            title = escape_markdown(entry.title, limit=MAX_TITLE_CHARS) or "(ohne Titel)"
+            reason = escape_markdown(entry.reason, limit=300)
+            key = entry.doi or entry.arxiv_id or "ohne Kennung"
+            lines.append(f"- `{item.target.paper_id}` {title} (`{key}`) — {reason}")
+        lines.append("")
     if not resolutions:
         lines += ["*Nichts aufzulösen – alle Datensätze sind vollständig.*", ""]
     return lines
@@ -367,6 +377,16 @@ def append_resolutions(data_path: Path, timestamp: str, resolutions: Sequence[Re
         render_resolutions(timestamp, resolutions),
         _METADATA_HEADER,
     )
+
+
+def append_metadata_section(data_path: Path, lines: Sequence[str]) -> Path:
+    """Hängt einen beliebigen Abschnitt an ``data/metadata_log.md`` an (Phase 17 / A1).
+
+    Seite-1-Prüfung und Arbeitslisten-Import protokollieren in **dasselbe** append-only Protokoll
+    wie der Auflösungslauf. So steht jede Aufwertung und jede Ablehnung mit ihrem Beleg an einer
+    Stelle (docs/adr/0042-title-page-evidence-and-rejections.md).
+    """
+    return append_section(data_path / METADATA_REPORT_NAME, lines, _METADATA_HEADER)
 
 
 def render_references(timestamp: str, outcomes: Sequence[ReferenceOutcome]) -> list[str]:
