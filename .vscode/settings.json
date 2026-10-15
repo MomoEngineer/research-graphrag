@@ -1,0 +1,10 @@
+{
+    "chat.mcp.serverSampling": {
+        "research-graphrag/.mcp.json: research-graphrag": {
+            "allowedModels": [
+                "copilotcli/auto",
+                "copilot/auto"
+            ]
+        }
+    }
+}

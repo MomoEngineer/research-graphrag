@@ -84,14 +84,22 @@ Repository-Wurzel.
 ## Einbindung in Claude Code
 
 Über [`.mcp.json`](../../../.mcp.json) im Repository-Wurzelverzeichnis. `command` zeigt auf den
-**venv-Interpreter** (`${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe`).
+**venv-Interpreter** (`${CLAUDE_PROJECT_DIR:-.}/.venv/Scripts/python.exe`).
+
+> **`${CLAUDE_PROJECT_DIR}` braucht in `.mcp.json` einen Fallback.** Claude Code setzt
+> `CLAUDE_PROJECT_DIR` zwar in die Umgebung des **gestarteten Serverprozesses**, aber die
+> `${VAR}`-Expansion in `command`/`args`/`env` eines projektgebundenen `.mcp.json`-Eintrags läuft
+> in Claude Codes **eigener** Prozessumgebung – dort ist die Variable nicht garantiert gesetzt.
+> Ohne Fallback bliebe der Platzhalter unexpandiert und der Start schlägt fehl. Daher überall
+> `${CLAUDE_PROJECT_DIR:-.}` (Fallback `.` = Arbeitsverzeichnis, für ein projektgebundenes
+> `.mcp.json` die Repository-Wurzel) statt `${CLAUDE_PROJECT_DIR}` allein.
 
 > **Kein `cwd` im stdio-Server-Schema von Claude Code.** Anders als `.vscode/mcp.json` kennt das
 > `mcpServers`-Format von Claude Code kein `cwd`-Feld – ohne weitere Vorkehrung würde der
 > Serverprozess das Arbeitsverzeichnis des aufrufenden Claude-Code-Prozesses erben, das **nicht**
 > notwendig die Repository-Wurzel ist. `RESEARCH_GRAPHRAG_INDEX`/`_METADATA`/`_DATA` werden in
-> `.mcp.json` deshalb **alle drei** explizit auf absolute, `${CLAUDE_PROJECT_DIR}`-basierte Pfade
-> gesetzt statt sich auf die cwd-relativen Defaults zu verlassen – sonst würde insbesondere
+> `.mcp.json` deshalb **alle drei** explizit auf absolute, `${CLAUDE_PROJECT_DIR:-.}`-basierte
+> Pfade gesetzt statt sich auf die cwd-relativen Defaults zu verlassen – sonst würde insbesondere
 > `correct_paper_metadata` still in ein falsches Verzeichnis schreiben (beobachtet als
 > nicht-diagnostizierbarer `internal_error`, seit ADR 0039 (Nachtrag 2026-09-19) mit
 > Exception-Typ/-Meldung im Antworttext).
